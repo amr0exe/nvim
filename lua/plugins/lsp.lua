@@ -11,6 +11,7 @@ return {
 
     {
         "williamboman/mason-lspconfig.nvim",
+        lazy = true,
         dependencies = { "williamboman/mason.nvim" },
         opts = {
             ensure_installed = { "gopls" },
@@ -31,6 +32,7 @@ return {
 
     {
         "saghen/blink.cmp",
+        event = "InsertEnter",
         version = "*", -- use the release tag, requires prebuilt binaries
         dependencies = "rafamadriz/friendly-snippets",
         opts = {
@@ -53,6 +55,7 @@ return {
 
     {
         "neovim/nvim-lspconfig",
+        event = { "BufReadPre", "BufNewFile" },
         dependencies = {
             "williamboman/mason.nvim",
             "williamboman/mason-lspconfig.nvim",

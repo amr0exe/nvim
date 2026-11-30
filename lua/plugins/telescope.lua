@@ -2,6 +2,16 @@ return {
     {
         'nvim-telescope/telescope.nvim',
         version = '*',
+        cmd = 'Telescope',
+        keys = {
+            { "<space>h", function() require('telescope.builtin').help_tags() end, desc = "Help tags" },
+            { "<space>f", function() require('telescope.builtin').find_files() end, desc = "Find files" },
+            { "<space>p", function() require('telescope.builtin').buffers() end, desc = "Buffers" },
+            { "<space>g", function() require('telescope.builtin').live_grep() end, desc = "Live grep" },
+            { "<space>sm", function() require('telescope.builtin').marks() end, desc = "Marks" },
+            { "<space>th", function() require('telescope.builtin').colorscheme() end, desc = "Colorscheme" },
+            { "<space>en", function() require('telescope.builtin').find_files { cwd = vim.fn.stdpath('config') } end, desc = "Find config files" },
+        },
         dependencies = {
             'nvim-lua/plenary.nvim',
             { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
@@ -40,17 +50,7 @@ return {
                 }
             }
 
-            vim.keymap.set("n", "<space>h", require('telescope.builtin').help_tags)
-            vim.keymap.set("n", "<space>f", require('telescope.builtin').find_files)
-            vim.keymap.set("n", "<space>p", require('telescope.builtin').buffers)
-            vim.keymap.set("n", "<space>g", require('telescope.builtin').live_grep)
-            vim.keymap.set("n", "<space>sm", require('telescope.builtin').marks)
-            vim.keymap.set("n", "<space>th", require('telescope.builtin').colorscheme)
-            vim.keymap.set("n", "<space>en", function()
-                require('telescope.builtin').find_files {
-                    cwd = vim.fn.stdpath('config')
-                }
-            end)
+            require('telescope').load_extension('fzf')
         end
     }
 }

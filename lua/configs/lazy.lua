@@ -21,6 +21,6 @@ require("lazy").setup({
     { import = "plugins" },
   },
   rocks = { enabled = false },
-  checker = { enabled = true, notify = false },
+  checker = { enabled = true, notify = false, frequency = 86400 },
   change_detection = { enabled = true, notify = false }
 })

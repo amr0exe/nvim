@@ -38,7 +38,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         if client:supports_method("textDocument/formatting") then
+            -- per-buffer cleared group: re-attach / :LspRestart would otherwise stack hooks and format multiple times per save
+            local group = vim.api.nvim_create_augroup("lsp_format_" .. args.buf, { clear = true })
             vim.api.nvim_create_autocmd("BufWritePre", {
+                group = group,
                 buffer = args.buf,
                 callback = function()
                     vim.lsp.buf.format({ bufnr = args.buf, async = false })
