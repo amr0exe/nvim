@@ -50,3 +50,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
     end,
 })
+
+-- build
+vim.keymap.set("n", "<C-b>", function()
+    vim.cmd("write")
+    vim.cmd("!" .. vim.fn.getcwd() .. "/build.sh")
+end, { desc = "Run build.sh in cwd" })
